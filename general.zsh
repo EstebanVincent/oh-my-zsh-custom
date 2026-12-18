@@ -1,6 +1,5 @@
 # General aliases
 alias c='clear'
-alias ssha='ssh-add ~/.ssh/id_rsa'
 
 # Fuzzy search with zle
 # This setup enhances command history search by:

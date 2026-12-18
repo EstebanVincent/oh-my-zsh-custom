@@ -40,7 +40,7 @@ plugins=(... copilot)
 | `python.zsh`      | `mkv`/`mkuv` venv creation in `~/PythonVenvs`, `uv`/`pip` aliases     |
 | `azure.zsh`       | `azl`, `kv2env` (Key Vault secrets to env file)                       |
 | `kubernetes.zsh`  | `k`, `kgp`, `kga`, `kdp`, `kex`                                       |
-| `general.zsh`     | `c`, `ssha`, fuzzy history search on `Ctrl+R`                         |
+| `general.zsh`     | `c`, fuzzy history search on `Ctrl+R`                                 |
 | `nocorrect.zsh`   | Disable zsh autocorrect for selected commands                         |
 | `plugins/copilot` | `:` prefix to talk to the Copilot CLI from the prompt                 |
 
@@ -66,13 +66,12 @@ The PR tool depends on the remote URL:
 
 Type a line starting with `:` and press Enter.
 
-| Input            | Action                                                    |
-| ---------------- | --------------------------------------------------------- |
-| `: <prompt>`     | Send prompt to Copilot                                    |
-| `:commit`        | Generate a commit message from the staged diff and commit |
-| `:yolo <prompt>` | Run with all tools allowed                                |
-| `:resume [id]`   | Resume last or given session                              |
-| `:plan <prompt>` | Ask Copilot to plan                                       |
-| `:help`          | List commands                                             |
+| Input            | Action                       |
+| ---------------- | ---------------------------- |
+| `: <prompt>`     | Send prompt to Copilot       |
+| `:yolo <prompt>` | Run with all tools allowed   |
+| `:resume [id]`   | Resume last or given session |
+| `:plan <prompt>` | Ask Copilot to plan          |
+| `:help`          | List commands                |
 
 Set `COPILOT_BIN` to override the `copilot` binary.

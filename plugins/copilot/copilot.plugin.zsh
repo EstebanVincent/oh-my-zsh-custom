@@ -67,22 +67,6 @@ function copilot-accept-line() {
     zle redisplay
 
     case "$subcommand" in
-        commit|c)
-            # Marker triggers the sessionStart hook to inject git diff/status as context
-            local _prompt='__CAVEMAN_COMMIT__ The staged diff and git status are in your context. Write a commit message: Conventional Commits `<type>(<scope>): <summary>` (≤50 chars, imperative, no period). Body only if why is non-obvious. Then run git commit. Never push. Never add Co-authored-by'
-
-            _copilot_exec \
-                --disable-builtin-mcps \
-                --no-ask-user \
-                --no-custom-instructions \
-                --silent \
-                --allow-tool='shell(git:*)' \
-                --deny-tool='shell(git push)' \
-                --deny-tool='shell(git fetch)' \
-                --deny-tool='shell(git pull)' \
-                --model 'claude-haiku-4.5' \
-                -p "$_prompt"
-            ;;
         resume|r)
             if [[ -n "$prompt_text" ]]; then
                 _copilot_exec --resume="$prompt_text"
@@ -111,7 +95,6 @@ function copilot-accept-line() {
             echo "GitHub Copilot CLI ZSH Plugin"
             echo
             echo "  : <prompt>          Send prompt to copilot (interactive approval)"
-            echo "  :commit             Generate a caveman-style commit and commit"
             echo "  :yolo <prompt>      Send prompt with --allow-all-tools"
             echo "  :resume [id]        Resume last or specific session by ID prefix"
             echo "  :plan <prompt>      Send prompt prefixed with 'Use plan mode to:'"
